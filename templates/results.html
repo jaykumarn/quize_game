@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Game Over!</h1>
+<h2>Great effort, {{ summary.player_name }}!</h2>
+
+<div class="results-score">
+    <div class="score-number">{{ summary.percentage | int }}%</div>
+    <div class="score-label">{{ summary.score }} out of {{ summary.total }} correct</div>
+</div>
+
+<div class="results-details">
+    {% for answer in summary.answers %}
+    <div class="result-item {{ 'correct' if answer.is_correct else 'incorrect' }}">
+        <p class="result-question">{{ answer.question }}</p>
+        <p class="result-answer">
+            Your answer: <strong>{{ answer.user_answer or '(no answer)' }}</strong>
+            {% if not answer.is_correct %}
+            | Correct: <strong>{{ answer.correct_answer }}</strong>
+            {% endif %}
+        </p>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="btn-group">
+    <a href="{{ url_for('restart') }}" class="btn">Play Again</a>
+    <a href="{{ url_for('new_game') }}" class="btn btn-secondary">New Player</a>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<p class="question-number">Question {{ question_num }} of {{ total_questions }}</p>
+
+<div class="progress-bar">
+    <div class="progress-fill" style="width: {{ (question_num - 1) / total_questions * 100 }}%"></div>
+</div>
+
+<p class="question-text">{{ question.text }}</p>
+
+<form action="{{ url_for('answer') }}" method="POST">
+    <div class="form-group">
+        <input type="text" name="answer" placeholder="Type your answer here..." required autofocus>
+    </div>
+    <button type="submit" class="btn btn-block">Submit Answer</button>
+</form>
+{% endblock %}

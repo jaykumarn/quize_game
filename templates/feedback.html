@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="feedback {{ 'correct' if is_correct else 'incorrect' }}">
+    <div class="feedback-icon">{{ '✓' if is_correct else '✗' }}</div>
+    <p class="feedback-text">{{ 'Correct!' if is_correct else 'Wrong!' }}</p>
+    {% if not is_correct %}
+    <p class="correct-answer">
+        Your answer: <strong>{{ user_answer or '(no answer)' }}</strong><br>
+        Correct answer: <strong>{{ correct_answer }}</strong>
+    </p>
+    {% endif %}
+</div>
+
+{% if is_finished %}
+<a href="{{ url_for('results') }}" class="btn btn-block btn-success">See Results</a>
+{% else %}
+<a href="{{ url_for('question') }}" class="btn btn-block">Next Question</a>
+{% endif %}
+{% endblock %}
